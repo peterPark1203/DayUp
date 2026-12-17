@@ -18,10 +18,9 @@ npm run db:migrate
 ```bash
 npx wrangler login
 npx wrangler d1 create dayup-db
-npx wrangler r2 bucket create dayup-photos
 ```
 
-생성된 D1의 실제 `database_id`를 `wrangler.toml`에 설정한 뒤 마이그레이션을 적용합니다. 로컬 Worker 변수는 `.dev.vars.example`을 `.dev.vars`로 복사해 사용하고, 운영 `APP_URL`은 실제 프론트엔드 공개 URL로 Cloudflare Worker 변수에 설정합니다. 운영 도메인을 모르는 상태에서 URL을 임의로 지정하지 않습니다.
+생성된 D1의 실제 `database_id`를 `wrangler.toml`에 설정한 뒤 마이그레이션을 적용합니다. 로컬 Worker 변수는 `.dev.vars.example`을 `.dev.vars`로 복사해 사용하고, 운영 `APP_URL`은 `wrangler.toml`의 `[vars]`에 실제 공개 URL로 설정합니다.
 
 ```bash
 npm run db:migrate
@@ -40,6 +39,8 @@ npx wrangler deploy
 ```
 
 Worker는 `dist`의 정적 파일을 제공하며, `/api/*`는 Hono API가 처리합니다. SPA fallback이 활성화되어 있어 클라이언트 측 경로도 새로고침 후 열립니다.
+
+운영 주소: https://dayup.pearlandjam.workers.dev
 
 ## Google Analytics
 

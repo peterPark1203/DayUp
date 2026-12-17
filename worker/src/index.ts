@@ -3,7 +3,6 @@ import { getCookie, setCookie, deleteCookie } from 'hono/cookie'
 
 type Bindings = {
   DB: D1Database
-  PHOTOS: R2Bucket
   ASSETS: Fetcher
   APP_URL: string
 }
