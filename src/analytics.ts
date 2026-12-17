@@ -1,4 +1,4 @@
-const MEASUREMENT_ID = 'G-ENNZ7BV7RY'
+const MEASUREMENT_ID = 'G-VMCDL7Y5K6'
 
 type AppPage = 'auth' | 'today' | 'goals' | 'reports' | 'friends' | 'mypage'
 type AnalyticsEvent =
@@ -40,7 +40,11 @@ export function initializeAnalytics() {
   initialized = true
 
   window.dataLayer = window.dataLayer || []
-  window.gtag = (...args: unknown[]) => window.dataLayer?.push(args)
+  // gtag.js only reads dataLayer entries that are Arguments objects; a plain
+  // array is ignored, so this must stay a non-arrow function.
+  window.gtag = function () {
+    window.dataLayer?.push(arguments)
+  }
   let referrerOrigin = ''
   try {
     if (document.referrer) referrerOrigin = new URL(document.referrer).origin

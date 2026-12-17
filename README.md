@@ -44,5 +44,5 @@ Worker는 `dist`의 정적 파일을 제공하며, `/api/*`는 Hono API가 처�
 
 ## Google Analytics
 
-측정 ID `G-ENNZ7BV7RY`가 연결되어 있습니다.
+측정 ID `G-VMCDL7Y5K6`가 연결되어 있습니다.
 일기 본문, 감정 내용, 목표 문구 등 개인 기록은 전송하지 않습니다.
