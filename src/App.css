@@ -660,3 +660,61 @@ main{margin-left:232px;min-height:100vh}.topbar{height:72px;background:rgba(255,
   .record-card .record-actions > button svg,
   .custom-record-card .record-actions > button svg{width:13px;height:13px}
 }
+
+/* ── Phone (<=680px): roomier spacing, legible floors, no dead card space ──
+   The blocks above shrink phone text to 8-9px and pin cards to a fixed 220px,
+   which leaves a large gap between the copy and the buttons. */
+@media(max-width:680px){
+  .content{padding:24px 18px 88px}
+
+  .greeting{margin-bottom:26px}
+  .greeting h1,.page-heading h1{font-size:24px}
+  .progress-card{margin-bottom:28px}
+
+  /* Side-by-side leaves the picker ~106px, so its arrows and input fold. */
+  .record-heading{flex-direction:column;align-items:stretch;gap:12px;height:auto;margin-bottom:18px}
+  .record-heading>div{justify-content:space-between}
+  .date-picker{width:100%}
+  /* `.record-heading > div{flex-direction:column}` also matches the picker,
+     which stacks its arrows above the input. */
+  .record-heading .date-picker{flex-direction:row;align-items:center}
+  .date-picker input{flex:1;width:auto;min-width:0}
+
+  .record-grid{gap:22px}
+  .record-card{height:auto;min-height:0;padding:20px}
+  .add-record-card{height:auto;min-height:172px;padding:24px}
+
+  .record-card h3,.custom-record-card h3{font-size:13px;margin-bottom:9px}
+  .record-card .record-preview,.custom-record-card .record-preview{font-size:11px}
+  .record-card .photo-note,.custom-record-card .photo-note{font-size:10px}
+
+  /* fit-content here collapses the row and clips the button labels. */
+  .record-card .record-actions,
+  .custom-record-card .record-actions{
+    display:flex;width:100%;flex-wrap:wrap;gap:9px;margin-top:16px;
+  }
+
+  .record-card .record-actions > button,
+  .custom-record-card .record-actions > button{
+    flex:0 0 auto;
+    width:auto;min-width:0;max-width:none;
+    height:30px;min-height:30px;max-height:30px;
+    padding:0 12px;gap:5px;border-radius:9px;
+  }
+
+  /* A 10x10 box intended for the icons also lands on these label spans, which
+     is what clipped the text. */
+  .record-card .record-actions > button > .record-action-text,
+  .custom-record-card .record-actions > button > .record-action-text,
+  .record-card .record-actions > button > .record-action-plus,
+  .custom-record-card .record-actions > button > .record-action-plus{
+    width:auto;height:auto;flex:0 0 auto;line-height:1;font-weight:600;
+  }
+  .record-card .record-actions > button > .record-action-text,
+  .custom-record-card .record-actions > button > .record-action-text{font-size:11px}
+  .record-card .record-actions > button > .record-action-plus,
+  .custom-record-card .record-actions > button > .record-action-plus{font-size:12px}
+
+  .record-card .record-actions > button svg,
+  .custom-record-card .record-actions > button svg{width:13px;height:13px;flex:0 0 auto}
+}
