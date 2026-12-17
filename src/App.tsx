@@ -3,7 +3,7 @@ import type { ChangeEvent, FormEvent } from 'react'
 import {
   BarChart3, Bell, BookOpen, CalendarDays, ChevronLeft, ChevronRight,
   Clock3, Dumbbell, Heart, Moon, Plus, Search, Settings,
-  Smartphone, Sun, Utensils, UserRound, Users, Camera, Target,
+  Sun, Utensils, UserRound, Users, Camera, Target,
   X, Check, Pencil, Trash2, Share2, LogOut, Flame,
 } from 'lucide-react'
 import { trackEvent, trackPageView } from './analytics'
@@ -22,14 +22,13 @@ const habitSeed = [
   { id: 'study', title: '공부 시간', emoji: '✏️', icon: Clock3, color: '#EB9AB3', type: 'duration' },
   { id: 'exercise', title: '운동 시간', emoji: '🏃', icon: Dumbbell, color: '#79A6E8', type: 'duration' },
   { id: 'meal', title: '식단', emoji: '🥗', icon: Utensils, color: '#E5A57A', type: 'text' },
-  { id: 'phone', title: '스마트폰 사용 시간', emoji: '📱', icon: Smartphone, color: '#9DA2AE', type: 'duration' },
 ] as const
 
 const navItems = [
   { id: 'today' as Page, label: '오늘의 기록', icon: CalendarDays },
   { id: 'friends' as Page, label: '친구', icon: Users },
-  { id: 'reports' as Page, label: '리포트', icon: BarChart3 },
   { id: 'goals' as Page, label: '목표 관리', icon: Target },
+  { id: 'reports' as Page, label: '리포트', icon: BarChart3 },
   { id: 'mypage' as Page, label: '마이페이지', icon: UserRound },
 ]
 
@@ -413,10 +412,11 @@ function TodayPage({ selectedDate, dayRecords, completed, rate, moveDate, setSel
               </div>
               <div className="record-actions">
                 <button onClick={() => setEditing({ id: habit.id, title: habit.title, value: saved?.value || '', done: saved?.done || false })}>
-                  <span aria-hidden="true">+</span>{saved?.done ? '기록 수정' : '기록하기'}
+                  <span className="record-action-plus" aria-hidden="true">+</span>
+                  <span className="record-action-text">{saved?.done ? '기록 수정' : '기록하기'}</span>
                 </button>
                 <button type="button" title="사진 추가" onClick={() => setEditing({ id: habit.id, title: habit.title, value: saved?.value || '', done: saved?.done || false, photo: saved?.photo })}>
-                  <Camera size={12} /><span>사진 추가</span>
+                  <Camera size={12} /><span className="record-action-text">사진 추가</span>
                 </button>
               </div>
             </article>
@@ -461,7 +461,8 @@ function TodayPage({ selectedDate, dayRecords, completed, rate, moveDate, setSel
                   photo: saved?.photo,
                   customFields: category.fields,
                 })}>
-                  <span aria-hidden="true">+</span>{saved?.done ? '기록 수정' : '기록하기'}
+                  <span className="record-action-plus" aria-hidden="true">+</span>
+                  <span className="record-action-text">{saved?.done ? '기록 수정' : '기록하기'}</span>
                 </button>
                 <button type="button" title="사진 추가" onClick={() => setEditing({
                   id,
@@ -471,7 +472,7 @@ function TodayPage({ selectedDate, dayRecords, completed, rate, moveDate, setSel
                   photo: saved?.photo,
                   customFields: category.fields,
                 })}>
-                  <Camera size={12} /><span>사진 추가</span>
+                  <Camera size={12} /><span className="record-action-text">사진 추가</span>
                 </button>
               </div>
             </article>
@@ -707,7 +708,6 @@ function FriendsPage({ myRecords }: { myRecords: Record<string, RecordItem[]> })
     { id:'study', emoji:'✏️', title:'공부 시간', value:'3시간' },
     { id:'exercise', emoji:'🏃', title:'운동 시간', value:'30분' },
     { id:'meal', emoji:'🥗', title:'식단', value:'샐러드와 건강식' },
-    { id:'phone', emoji:'📱', title:'스마트폰 사용 시간', value:'2시간' },
   ]
   useEffect(() => localStorage.setItem('dayup.friendReactions', JSON.stringify(reactions)), [reactions])
   useEffect(() => localStorage.setItem('dayup.friendComments', JSON.stringify(comments)), [comments])

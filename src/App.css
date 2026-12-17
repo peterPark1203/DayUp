@@ -599,3 +599,64 @@ main{margin-left:232px;min-height:100vh}.topbar{height:72px;background:rgba(255,
   .sprout-character-card{width:112px;height:74px}
   .sprout-character-card small{left:54px;width:54px;font-size:8px}
 }
+
+/* ── Desktop typography scale-down and roomier spacing ──
+   Scoped to >=681px so the tuned phone blocks above keep their values. */
+@media(min-width:681px){
+  .content{padding:42px 52px 86px}
+
+  .side-nav{gap:11px}
+  .side-nav button{font-size:13px;height:48px}
+  .brand span{font-size:23px}
+
+  .eyebrow{font-size:10px!important;margin:0 0 10px}
+  .greeting{min-height:104px;margin-bottom:34px}
+  .greeting h1,.page-heading h1{font-size:30px;margin:0 0 12px}
+  .greeting>div:last-child>p:last-child{font-size:12px}
+
+  .progress-card{margin-bottom:38px;padding:24px 32px}
+  .progress-info>span{font-size:11px;margin-bottom:8px}
+  .progress-info>strong{font-size:26px}
+  .progress-info>strong small{font-size:11px}
+  .progress-ring strong{font-size:21px}
+
+  .record-heading{margin-bottom:22px}
+  .record-heading h2{font-size:17px}
+  .record-heading>span{font-size:11px}
+
+  .record-grid{gap:28px}
+  .record-card{padding:26px}
+  .record-card h3,.custom-record-card h3{font-size:14px;margin-bottom:11px}
+  .record-card .record-preview,.custom-record-card .record-preview{font-size:12px}
+  .record-card .photo-note,.custom-record-card .photo-note{font-size:11px}
+  .status{font-size:11px}
+
+  .add-record-card{padding:28px}
+  .add-record-card strong{font-size:14px;margin-bottom:9px}
+  .add-record-card>span:last-child{font-size:11px}
+
+  /* Both action labels render at one size: each is a .record-action-text span. */
+  .record-card .record-actions,
+  .custom-record-card .record-actions{gap:10px;margin-top:18px}
+
+  .record-card .record-actions > button,
+  .custom-record-card .record-actions > button{
+    width:auto;min-width:0;max-width:none;
+    height:30px;min-height:30px;max-height:30px;
+    padding:0 12px;gap:5px;border-radius:9px;
+  }
+
+  /* Specific enough to beat `.record-actions button>span`, which otherwise
+     forces both labels back up to 16px. */
+  .record-card .record-actions > button > .record-action-text,
+  .custom-record-card .record-actions > button > .record-action-text{
+    font-size:11px;line-height:1;font-weight:600;
+  }
+  .record-card .record-actions > button > .record-action-plus,
+  .custom-record-card .record-actions > button > .record-action-plus{
+    font-size:12px;line-height:1;font-weight:600;
+  }
+
+  .record-card .record-actions > button svg,
+  .custom-record-card .record-actions > button svg{width:13px;height:13px}
+}
